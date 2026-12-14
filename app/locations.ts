@@ -161,6 +161,7 @@ export const locations: Record<string, Location> = {
   },
   tampa: {
     slug: "tampa",
+    image: "home-card-lutron-keypad",
     city: "Tampa",
     county: "Hillsborough County",
     metaTitle: "Lutron RadioRA 3 Lighting Control in Tampa, FL | ATA",

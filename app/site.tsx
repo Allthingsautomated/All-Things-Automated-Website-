@@ -361,6 +361,8 @@ export type Article = {
   category: string;
   title: string;
   dek: string;
+  // Search-result description (about 120-160 characters). Falls back to the dek.
+  metaDescription?: string;
   date: string;
   datePublished: string;
   image: SlotName;
@@ -383,7 +385,7 @@ export function articleMeta(article: Article) {
   const base = article.title.replace(/\.$/, "");
   // Search results cut titles around 60 characters, so the brand suffix shortens or drops on long headlines.
   const title = [`${base} | All Things Automated`, `${base} | ATA`].find(t => t.length <= 60) ?? base;
-  return pageMeta({ path: `/blog/${article.slug}`, title, description: article.dek, type: "article" });
+  return pageMeta({ path: `/blog/${article.slug}`, title, description: article.metaDescription ?? article.dek, type: "article" });
 }
 
 export function ArticlePage({ article }: { article: Article }) {

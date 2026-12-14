@@ -6,6 +6,7 @@ export const articles: Record<string, Article> = {
     category: "Lighting control",
     title: "Smart bulbs are not a smart-lighting system.",
     dek: "Both can turn a light on from a phone. That is where the similarity ends.",
+    metaDescription: "Smart bulbs stop responding when the wall switch is off. See how a designed lighting-control system differs and why it matters as a home grows.",
     date: "July 2026", datePublished: "2026-07",
     image: "journal-smart-bulbs",
     sections: [
@@ -63,6 +64,7 @@ export const articles: Record<string, Article> = {
     category: "Video security",
     title: "UniFi Protect vs. Ring: which camera system fits your property?",
     dek: "The right answer depends less on the camera and more on what you expect the complete system to do.",
+    metaDescription: "Ring suits a doorbell and a view or two; UniFi Protect suits planned, full-property coverage. Compare wiring, recording, network and expansion.",
     date: "July 2026", datePublished: "2026-07",
     image: "journal-unifi-vs-ring",
     sections: [
@@ -123,6 +125,7 @@ export const articles: Record<string, Article> = {
     category: "Planning & construction",
     title: "What should you prewire for a smart home?",
     dek: "The cheapest time to prepare a home for technology is before the drywall closes.",
+    metaDescription: "Plan prewire around what the home needs to do: Wi-Fi, cameras, TVs, audio, lighting control and shades. What to run before the drywall closes.",
     date: "July 2026", datePublished: "2026-07",
     image: "journal-prewire",
     sections: [
