@@ -66,7 +66,7 @@ export const services: Record<string, Service> = {
     italic: "what it sees.",
     intro: "Intentional camera coverage, intelligent detection, local recording, and secure remote access without monthly camera licensing fees.",
     image: "svc-security-hero",
-    secondImage: "journal-unifi-vs-ring",
+    secondImage: "svc-security-2",
     statement: "A camera system should help you find the moment that matters—not leave you searching through hours of footage.",
     details: [
       { title: "Planned coverage", copy: "Camera locations and lens choices are selected around entrances, approaches, blind spots, and identification goals." },

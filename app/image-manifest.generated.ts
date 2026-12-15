@@ -40,6 +40,7 @@ export const localImages: ReadonlySet<string> = new Set([
   "svc-landscape-pool",
   "svc-lighting-hero",
   "svc-networking-hero",
+  "svc-security-2",
   "svc-security-hero",
   "svc-solar-hero"
 ]);
@@ -405,6 +406,15 @@ export const localFiles: ReadonlySet<string> = new Set([
   "svc-networking-hero-960.avif",
   "svc-networking-hero-960.webp",
   "svc-networking-hero.jpg",
+  "svc-security-2-1440.avif",
+  "svc-security-2-1440.webp",
+  "svc-security-2-2200.avif",
+  "svc-security-2-2200.webp",
+  "svc-security-2-640.avif",
+  "svc-security-2-640.webp",
+  "svc-security-2-960.avif",
+  "svc-security-2-960.webp",
+  "svc-security-2.jpg",
   "svc-security-hero-1440.avif",
   "svc-security-hero-1440.webp",
   "svc-security-hero-2200.avif",
