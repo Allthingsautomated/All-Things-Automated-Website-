@@ -1,4 +1,5 @@
 import { credentialLabel } from "./credentials";
+import { imageUrl } from "./images";
 import { type BrandPage, brandOrder, brandPages } from "./partners";
 import { Arrow, AssessmentBand, JsonLd, PageHero, PageShell, PhoneLink, breadcrumbData, pageMeta } from "./site";
 import { bookPath, mainPhone, siteUrl } from "./site-config";
@@ -6,7 +7,7 @@ import { bookPath, mainPhone, siteUrl } from "./site-config";
 export function brandMeta(brand: BrandPage) {
   return pageMeta({
     path: `/partners/${brand.id}`,
-    title: [brand.name, credentialLabel(brand.id), "All Things Automated"].filter((part, i, parts) => parts.indexOf(part) === i).join(" | "),
+    title: brand.metaTitle ?? [brand.name, credentialLabel(brand.id), "All Things Automated"].filter((part, i, parts) => part && parts.indexOf(part) === i).join(" | "),
     description: brand.metaDescription,
   });
 }
@@ -24,9 +25,10 @@ export function BrandPageView({ brand }: { brand: BrandPage }) {
         url: `${siteUrl}/partners/${brand.id}`,
         about: { "@type": "Brand", name: brand.name },
         provider: { "@id": `${siteUrl}/#business` },
+        ...(imageUrl(brand.image) && { primaryImageOfPage: { "@type": "ImageObject", url: `${siteUrl}${imageUrl(brand.image)}` } }),
       }} />
       <JsonLd data={breadcrumbData([["Systems", "/services"], [brand.name, `/partners/${brand.id}`]])} />
-      <PageHero eyebrow={credentialLabel(brand.id)} title={brand.title} italic={brand.italic} intro={brand.intro}>
+      <PageHero slot={brand.image} eyebrow={credentialLabel(brand.id) || brand.eyebrow || ""} title={brand.title} italic={brand.italic} intro={brand.intro}>
         <a className="button" href={bookPath}>Discuss your project <Arrow /></a>
         <PhoneLink className="lightLink under" phone={mainPhone} prefix="Call " />
       </PageHero>

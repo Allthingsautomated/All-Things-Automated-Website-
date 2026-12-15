@@ -3,6 +3,7 @@ import { type Credential, credentialLine, footerCredentials, founded, insured, p
 import { Picture, type SlotName, hasImage, imageUrl } from "./images";
 import { locationOrder, locations } from "./locations";
 import { MobileMenu } from "./mobile-menu";
+import { brandPages } from "./partners";
 import {
   bookPath,
   email,
@@ -295,8 +296,19 @@ export function serviceMeta(service: Service) {
   return pageMeta({ path: service.path, title: service.metaTitle, description: service.metaDescription });
 }
 
+// Brand pages (/partners/<id>) linked from each systems page.
+const serviceBrands: Record<string, string[]> = {
+  "/services/lighting": ["lutron", "leviton"],
+  "/services/automation": ["lutron", "savant", "sonos", "nest"],
+  "/services/audio-video": ["sonos", "jbl", "epson"],
+  "/services/security": ["unifi", "ring", "lorex", "nest"],
+  "/services/networking": ["unifi", "eero"],
+  "/services/climate": ["nest", "lutron"],
+};
+
 export function ServicePage({ service }: { service: Service }) {
   const phone = service.phone ?? mainPhone;
+  const brands = (serviceBrands[service.path] ?? []).map(id => brandPages[id]);
   return (
     <PageShell>
       <JsonLd data={{
@@ -351,6 +363,12 @@ export function ServicePage({ service }: { service: Service }) {
         </section>
       )}
       {service.faqs && <FaqSection faqs={service.faqs} />}
+      {brands.length > 0 && (
+        <section className="moreServices shell">
+          <p className="eyebrow">Brands we install</p>
+          <ul>{brands.map(brand => <li key={brand.id}><a href={`/partners/${brand.id}`}>{brand.name} <Arrow /></a></li>)}</ul>
+        </section>
+      )}
       <AssessmentBand />
     </PageShell>
   );

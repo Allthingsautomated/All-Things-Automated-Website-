@@ -2,13 +2,18 @@
 // only Epson may say "certified".
 //
 // Showcase: add real, completed ATA projects to a brand's `projects` list and the page shows them.
-// Never put the illustrative images from public/img/ here, and never invent a project.
+// The page image (`image`) is illustrative page imagery. Never put it in `projects`, and never invent a project.
+
+import type { SlotName } from "./images";
 
 export type BrandProject = { title: string; city: string; summary: string; image?: string };
 
 export type BrandPage = {
   id: string; // matches the credential id in credentials.ts
   name: string;
+  image: SlotName; // page image (public/img/brand-<id>*), not a completed project
+  eyebrow?: string; // shown when the brand has no credential label in credentials.ts
+  metaTitle?: string; // overrides the default "<name> | <credential> | ATA" title
   title: string;
   italic: string;
   intro: string;
@@ -21,6 +26,7 @@ export type BrandPage = {
 export const brandPages: Record<string, BrandPage> = {
   lutron: {
     id: "lutron",
+    image: "brand-lutron",
     name: "Lutron",
     title: "Lutron lighting control,",
     italic: "designed and installed locally.",
@@ -41,6 +47,7 @@ export const brandPages: Record<string, BrandPage> = {
   },
   savant: {
     id: "savant",
+    image: "brand-savant",
     name: "Savant",
     title: "Savant whole-home",
     italic: "control in one app.",
@@ -57,6 +64,7 @@ export const brandPages: Record<string, BrandPage> = {
   },
   sonos: {
     id: "sonos",
+    image: "brand-sonos",
     name: "Sonos",
     title: "Sonos audio,",
     italic: "room by room.",
@@ -74,8 +82,54 @@ export const brandPages: Record<string, BrandPage> = {
     ],
     projects: [],
   },
+  jbl: {
+    id: "jbl",
+    image: "brand-jbl",
+    eyebrow: "Audio",
+    metaTitle: "JBL Speaker Installation | All Things Automated",
+    name: "JBL",
+    title: "JBL speakers,",
+    italic: "planned for the room.",
+    intro: "We design and install JBL speakers for home theater, multi-room music and the lanai, with the wiring, amplification and tuning planned before anything is mounted.",
+    metaDescription: "JBL speaker installation in Sarasota: home theater, in-ceiling and outdoor audio designed and installed by All Things Automated.",
+    offer: [
+      { title: "Home theater sound", copy: "Front, center and surround speakers placed and tuned for the room and the seating." },
+      { title: "In-ceiling & in-wall", copy: "Speakers that sit flush with the finish and disappear into the room." },
+      { title: "Outdoor & lanai audio", copy: "Weather-rated speakers for the lanai, pool and yard." },
+      { title: "Amplification & control", copy: "The right amplifier, clean wiring and one simple way to play music." },
+    ],
+    related: [
+      { label: "Audio & video", href: "/services/audio-video" },
+      { label: "Home automation", href: "/services/automation" },
+    ],
+    projects: [],
+  },
+  unifi: {
+    id: "unifi",
+    image: "brand-unifi",
+    eyebrow: "Networking & security",
+    metaTitle: "UniFi Wi-Fi & Camera Installation | All Things Automated",
+    name: "UniFi",
+    title: "UniFi networking",
+    italic: "and cameras, one system.",
+    intro: "We design UniFi Wi-Fi and UniFi Protect cameras together, so the wiring, coverage and recording are planned as one system and managed from one place.",
+    metaDescription: "UniFi networking and UniFi Protect cameras in Sarasota: whole-home Wi-Fi, wired cameras and local recording, designed and installed by All Things Automated.",
+    offer: [
+      { title: "Whole-home Wi-Fi", copy: "Access points placed for the layout, with wired backhaul and outdoor coverage." },
+      { title: "UniFi Protect cameras", copy: "Wired cameras placed for entries, driveways and yards, with recording at the property." },
+      { title: "Built on a plan", copy: "Network, power and cable designed together instead of added device by device." },
+      { title: "One place to manage", copy: "Network and cameras in one interface, documented before we leave." },
+    ],
+    related: [
+      { label: "Networking & Wi-Fi", href: "/services/networking" },
+      { label: "Security & cameras", href: "/services/security" },
+      { label: "UniFi Protect vs. Ring", href: "/blog/unifi-vs-ring-cameras" },
+    ],
+    projects: [],
+  },
   epson: {
     id: "epson",
+    image: "brand-epson",
     name: "Epson",
     title: "Epson home theater,",
     italic: "properly installed.",
@@ -92,6 +146,7 @@ export const brandPages: Record<string, BrandPage> = {
   },
   nest: {
     id: "nest",
+    image: "brand-nest",
     name: "Google Nest",
     title: "Google Nest,",
     italic: "set up the right way.",
@@ -111,6 +166,7 @@ export const brandPages: Record<string, BrandPage> = {
   },
   eero: {
     id: "eero",
+    image: "brand-eero",
     name: "eero",
     title: "eero Wi-Fi",
     italic: "that reaches every room.",
@@ -127,6 +183,7 @@ export const brandPages: Record<string, BrandPage> = {
   },
   ring: {
     id: "ring",
+    image: "brand-ring",
     name: "Ring",
     title: "Ring doorbells",
     italic: "and cameras, installed.",
@@ -143,6 +200,7 @@ export const brandPages: Record<string, BrandPage> = {
   },
   lorex: {
     id: "lorex",
+    image: "brand-lorex",
     name: "Lorex",
     title: "Lorex camera systems",
     italic: "with local recording.",
@@ -159,6 +217,7 @@ export const brandPages: Record<string, BrandPage> = {
   },
   leviton: {
     id: "leviton",
+    image: "brand-leviton",
     name: "Leviton",
     title: "Leviton smart",
     italic: "switches and dimmers.",
@@ -175,4 +234,4 @@ export const brandPages: Record<string, BrandPage> = {
   },
 };
 
-export const brandOrder = ["lutron", "savant", "sonos", "epson", "nest", "eero", "ring", "lorex", "leviton"];
+export const brandOrder = ["lutron", "savant", "sonos", "jbl", "epson", "nest", "unifi", "eero", "ring", "lorex", "leviton"];

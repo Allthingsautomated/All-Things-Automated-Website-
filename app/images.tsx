@@ -35,6 +35,17 @@ export const slots = {
   "process-04-support": { ...step, alt: "Homeowner pressing a keypad button during a system walkthrough" },
   "journal-smart-bulbs": { ...card, alt: "Professional wall dimmer beside a loose smart bulb on a counter" },
   "journal-unifi-vs-ring": { ...card, alt: "Hand holding a small white bullet security camera with a soffit and palms behind" },
+  "brand-sonos": { ...wide, alt: "Bright Gulf Coast great room with flush ceiling speakers, a soundbar under the television and a wireless speaker on the console, open to a lanai and pool" },
+  "brand-jbl": { ...wide, alt: "Screened lanai at dusk with weatherproof speakers under the soffit, a lit pool, teak seating and an outdoor kitchen" },
+  "brand-lutron": { ...wide, alt: "Living room at dusk with cove lighting, a satin white wall keypad beside the doorway and shades half lowered over tall windows" },
+  "brand-savant": { ...wide, alt: "Open kitchen and living area at dusk with a slim wall control panel by the entry, pendant lights and shades partly lowered" },
+  "brand-epson": { ...wide, alt: "Dedicated home theater with a large projection screen, ceiling-mounted projector, tiered recliners and step lighting" },
+  "brand-nest": { ...wide, alt: "Entry hallway in the evening with a round smart thermostat on the wall beside a console table and a video doorbell by the front door" },
+  "brand-eero": { ...wide, alt: "Bright home office nook and living room with small white mesh Wi-Fi nodes placed discreetly on a desk, shelf and console" },
+  "brand-ring": { ...wide, alt: "Front entry of a coastal Florida home at dusk with a video doorbell, a floodlight camera under the eave and a lit paver walkway" },
+  "brand-lorex": { ...wide, alt: "Garage corner of a Florida home at dusk with a bullet camera and a dome camera mounted under the soffit above the driveway" },
+  "brand-leviton": { ...wide, alt: "Bank of white smart dimmer switches and an outlet with matching wall plates on a kitchen wall, pendant lights glowing behind" },
+  "brand-unifi": { ...wide, alt: "Great-room ceiling with a slim white Wi-Fi access point mounted flush beside recessed lights above an open living space and kitchen" },
   "journal-prewire": { ...card, alt: "New-construction framing with neatly bundled low-voltage cables and conduit stubs" },
 } satisfies Record<string, Slot>;
 
