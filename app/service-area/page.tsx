@@ -1,20 +1,60 @@
 import { locationOrder, locations } from "../locations";
-import { Arrow, AssessmentBand, PageShell, PhoneLink, pageMeta } from "../site";
-import { mainPhone } from "../site-config";
+import { Arrow, AssessmentBand, JsonLd, PageHero, PageShell, PhoneLink, breadcrumbData, pageMeta } from "../site";
+import { bookPath, mainPhone, serviceArea, siteUrl } from "../site-config";
 
 export const metadata = pageMeta({
   path: "/service-area",
   title: "Service Area: Sarasota to Tampa | All Things Automated",
-  description: "Serving Sarasota, Lakewood Ranch, Bradenton, Venice, Tampa and Longboat, Siesta and Casey Key with lighting control, cameras, networking and smart homes.",
+  description: "Serving Sarasota, Lakewood Ranch, Bradenton, Venice and Tampa, plus Longboat, Siesta and Casey Key, with lighting control, cameras, networking and smart homes.",
 });
 
 export default function ServiceArea() {
   return (
     <PageShell>
-      <section className="indexHero shell">
-        <p className="eyebrow">Service area</p>
-        <h1>Sarasota and<br /><em>the Gulf Coast.</em></h1>
-        <p>Based in Sarasota since 2019, we work across Sarasota and Manatee counties and up to Tampa.</p>
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "Service",
+        name: "Smart home design and installation",
+        url: `${siteUrl}/service-area`,
+        provider: { "@id": `${siteUrl}/#business` },
+        areaServed: serviceArea.map(name => ({ "@type": "City", name })),
+      }} />
+      <JsonLd data={breadcrumbData([["Service area", "/service-area"]])} />
+      <PageHero slot="service-area-hero" eyebrow="Service area" title="Sarasota and" italic="the Gulf Coast." intro="Based in Sarasota since 2019, we work across Sarasota and Manatee counties and up to Tampa.">
+        <a className="button" href={bookPath}>Discuss your project <Arrow /></a>
+        <PhoneLink className="lightLink under" phone={mainPhone} prefix="Call " />
+      </PageHero>
+      <section className="moreServices shell">
+        <p className="eyebrow">Jump to a city</p>
+        <ul>
+          {locationOrder.map(slug => <li key={slug}><a href={`#${slug}`}>{locations[slug].city} <Arrow /></a></li>)}
+        </ul>
+      </section>
+      <section className="areaCities shell">
+        {locationOrder.map(slug => {
+          const location = locations[slug];
+          return (
+            <article key={slug} id={slug}>
+              <div>
+                <p className="eyebrow">{location.county}</p>
+                <h2>{location.city}</h2>
+              </div>
+              <div>
+                <p>{location.summary}</p>
+                <ul>{location.links.map(link => <li key={link.href}><a href={link.href}>{link.label} <Arrow /></a></li>)}</ul>
+              </div>
+            </article>
+          );
+        })}
+        <article id="islands">
+          <div>
+            <p className="eyebrow">Barrier islands</p>
+            <h2>Longboat, Siesta &amp; Casey Key</h2>
+          </div>
+          <div>
+            <p>Island homes get the same planning as anywhere else, with extra attention to salt air, storm protection, and remote access for owners who are away part of the year.</p>
+          </div>
+        </article>
       </section>
       <section className="areaMap shell">
         <iframe
@@ -30,20 +70,16 @@ export default function ServiceArea() {
           <a className="under" href="https://maps.apple.com/?q=Sarasota%2C+FL&z=9" target="_blank" rel="noopener">Apple Maps</a>
         </p>
       </section>
-      <section className="moreServices shell">
-        <p className="eyebrow">Cities</p>
-        <ul>
-          {locationOrder.map(slug => <li key={slug}><a href={`/${slug}`}>{locations[slug].city} <Arrow /></a></li>)}
-        </ul>
+      <section className="callout shell">
+        <p className="eyebrow">Not sure if you&apos;re in range?</p>
+        <div>
+          <h2>Call and we will tell you.</h2>
+          <div>
+            <p>If your home is between Venice and Tampa, we can almost certainly help. If it is a little farther, we will say so plainly.</p>
+            <PhoneLink className="under" phone={mainPhone} />
+          </div>
+        </div>
       </section>
-      <article className="legal shell">
-        <h2>Tampa</h2>
-        <p>We take on Tampa projects, particularly Lutron RadioRA 3 lighting control and Lutron support. Call to talk through the scope and schedule.</p>
-        <h2>Longboat, Siesta &amp; Casey Key</h2>
-        <p>Island homes get the same planning as anywhere else, with extra attention to salt air, storm protection, and remote access for owners who are away part of the year.</p>
-        <h2>Not sure if you&apos;re in range?</h2>
-        <p>Call <PhoneLink className="inline" phone={mainPhone} /> and we will tell you.</p>
-      </article>
       <AssessmentBand />
     </PageShell>
   );

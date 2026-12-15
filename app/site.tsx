@@ -117,7 +117,7 @@ export function SiteFooter() {
       </div>
       <div>
         <span>Areas</span>
-        {locationOrder.map(slug => <a key={slug} href={`/${slug}`}>{locations[slug].city}</a>)}
+        {locationOrder.map(slug => <a key={slug} href={`/service-area#${slug}`}>{locations[slug].city}</a>)}
       </div>
       <div>
         <span>Contact</span>
@@ -298,12 +298,12 @@ export function serviceMeta(service: Service) {
 
 // Brand pages (/partners/<id>) linked from each systems page.
 const serviceBrands: Record<string, string[]> = {
-  "/services/lighting": ["lutron", "leviton"],
-  "/services/automation": ["lutron", "savant", "sonos", "nest"],
-  "/services/audio-video": ["sonos", "jbl", "epson"],
-  "/services/security": ["unifi", "ring", "lorex", "nest"],
-  "/services/networking": ["unifi", "eero"],
-  "/services/climate": ["nest", "lutron"],
+  "/services/lighting": ["lutron"],
+  "/services/automation": ["lutron", "savant", "sonos"],
+  "/services/audio-video": ["sonos", "jbl", "home-cinema"],
+  "/services/security": ["ubiquiti", "ring"],
+  "/services/networking": ["ubiquiti"],
+  "/services/climate": ["lutron"],
 };
 
 export function ServicePage({ service }: { service: Service }) {

@@ -17,21 +17,17 @@ export type Credential = {
 };
 
 export const certifications: Credential[] = [
-  { id: "epson", label: "Epson Certified", rail: "Epson", href: "/partners/epson", logo: "epson-certified" },
+  { id: "epson", label: "Epson Certified", rail: "Home Cinema", href: "/partners/home-cinema", logo: "epson-certified" },
   { id: "nccer", label: "NCCER-trained (Electrical Levels 1–4)" },
 ];
 
-// Rail order is deliberate: control platforms, audio/video, security/network, electrical.
+// Only brands Jorge has confirmed a program for belong here. Brands we simply install (JBL, Ubiquiti) are in `railBrands`.
 export const programs: Credential[] = [
   { id: "lutron", label: "Lutron RadioRA 3 Dealer", rail: "Lutron", href: "/partners/lutron", logo: "lutron-ra3-dealer" },
   // Savant tier unconfirmed: plain "Savant" only, never "Authorized Dealer" or "Certified" until Jorge confirms.
   { id: "savant", label: "Savant", rail: "Savant", href: "/partners/savant", logo: "savant" },
   { id: "sonos", label: "Sonos Pro", rail: "Sonos", href: "/partners/sonos", logo: "sonos-pro" },
-  { id: "nest", label: "Google Nest Pro", rail: "Google Nest", href: "/partners/nest", logo: "google-nest-pro" },
-  { id: "eero", label: "eero Pro Installer", rail: "eero", href: "/partners/eero", logo: "eero-pro" },
   { id: "ring", label: "Ring Pro Installer", rail: "Ring", href: "/partners/ring", logo: "ring-pro" },
-  { id: "lorex", label: "Lorex Pro", rail: "Lorex", href: "/partners/lorex", logo: "lorex-pro" },
-  { id: "leviton", label: "Leviton Pro", rail: "Leviton", href: "/partners/leviton", logo: "leviton-pro" },
 ];
 
 const all = [...certifications, ...programs];
@@ -39,8 +35,14 @@ const byId = Object.fromEntries(all.map(c => [c.id, c]));
 
 export const credentialLabel = (id: string) => byId[id]?.label ?? "";
 
-// Partner rail: programs in order with Epson after Sonos.
-export const partnerRail: Credential[] = ["lutron", "savant", "sonos", "epson", "nest", "eero", "ring", "lorex", "leviton"].map(id => byId[id]);
+// Brands and systems we lead with that carry no dealer or pro-program claim. They show by name only.
+const railBrands: Record<string, Credential> = {
+  jbl: { id: "jbl", label: "JBL", rail: "JBL", href: "/partners/jbl" },
+  ubiquiti: { id: "ubiquiti", label: "Ubiquiti", rail: "Ubiquiti", href: "/partners/ubiquiti" },
+};
+
+// Rail order is deliberate: control, audio, cinema, security, network. Epson's entry is the Home Cinema page.
+export const partnerRail: Credential[] = [byId.lutron, byId.savant, byId.sonos, railBrands.jbl, byId.epson, byId.ring, railBrands.ubiquiti];
 
 // Badge artwork path, or null so the rail falls back to text.
 export function partnerLogo(credential: Credential) {
@@ -53,12 +55,11 @@ export function partnerLogo(credential: Credential) {
 
 // One line under each systems page H1.
 const pageCredentials: Record<string, string[]> = {
-  "/services/lighting": ["lutron", "leviton"],
-  "/services/automation": ["lutron", "savant", "sonos", "nest"],
+  "/services/lighting": ["lutron"],
+  "/services/automation": ["lutron", "savant", "sonos"],
   "/services/audio-video": ["epson", "sonos"],
-  "/services/security": ["ring", "lorex", "nest"],
-  "/services/networking": ["eero"],
-  "/services/climate": ["nest", "lutron"],
+  "/services/security": ["ring"],
+  "/services/climate": ["lutron"],
   "/services/landscape-lighting": ["lutron"],
   "/lutron-help-line": ["lutron"],
   "/for-builders": ["lutron", "savant", "sonos"],
@@ -68,5 +69,5 @@ export function credentialLine(path: string) {
   return pageCredentials[path]?.map(id => byId[id].label).join(" · ");
 }
 
-export const footerCredentials = ["lutron", "epson", "sonos", "nest"].map(id => byId[id].label).join(" · ");
+export const footerCredentials = ["lutron", "epson", "sonos", "ring"].map(id => byId[id].label).join(" · ");
 

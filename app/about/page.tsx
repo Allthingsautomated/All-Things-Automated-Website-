@@ -41,7 +41,7 @@ export default function About() {
         <div><strong>2019</strong><span>Founded in Sarasota</span></div>
         <div><strong>RA3</strong><span>Lutron RadioRA 3 dealer</span></div>
         <div><strong>24/7</strong><span>Lutron help line</span></div>
-        <div><strong>Pro</strong><span>Leviton Pro</span></div>
+        <div><strong>Pro</strong><span>Sonos Pro</span></div>
         {googleReviews.reviewCount >= 5 && googleReviews.url && (
           <a href={googleReviews.url} rel="noopener" target="_blank">
             <strong>★ {googleReviews.rating.toFixed(1)}</strong>
@@ -54,10 +54,10 @@ export default function About() {
         <p className="eyebrow">Partners &amp; credentials</p>
         <div>
           <h2>Dealer programs &amp; certifications</h2>
-          <p>All Things Automated is a Lutron RadioRA 3 dealer and holds pro-program accounts with Savant, Sonos, Google Nest, eero, Ring, Lorex and Leviton. For home theater we are Epson Certified. Jorge completed the NCCER Electrical program (Levels 1–4) at Manatee Technical College before founding ATA in 2019.</p>
+          <p>All Things Automated is a Lutron RadioRA 3 dealer and holds pro-program accounts with Savant, Sonos and Ring. For home theater we are Epson Certified. Jorge completed the NCCER Electrical program (Levels 1–4) at Manatee Technical College before founding ATA in 2019.</p>
         </div>
       </section>
-      <PartnerRail id="about-partners-h" heading="Authorized dealer & pro programs" items={partnerRail} />
+      <PartnerRail id="about-partners-h" heading="Brands we design & install" items={partnerRail} />
       <AssessmentBand />
     </PageShell>
   );
