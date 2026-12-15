@@ -38,7 +38,7 @@ export const slots = {
   "brand-jbl": { ...wide, alt: "Screened lanai at dusk with weatherproof speakers under the soffit, a lit pool, teak seating and an outdoor kitchen" },
   "brand-lutron": { ...wide, alt: "Living room at dusk with cove lighting, a satin white wall keypad beside the doorway and shades half lowered over tall windows" },
   "brand-savant": { ...wide, alt: "Open kitchen and living area at dusk with a slim wall control panel by the entry, pendant lights and shades partly lowered" },
-  "brand-ring": { ...wide, alt: "Front entry of a coastal Florida home at dusk with a video doorbell, a floodlight camera under the eave and a lit paver walkway" },
+  "brand-ring": { ...wide, alt: "Front entry of a stucco Florida home at dusk with a video doorbell beside the navy front door and a floodlight camera under the eave" },
   "brand-home-cinema": { ...wide, alt: "Dedicated home theater with a large projection screen, ceiling-mounted projector, tiered recliners and step lighting" },
   "brand-ubiquiti": { ...wide, alt: "Great-room ceiling with a slim white Wi-Fi access point mounted flush beside recessed lights above an open living space and kitchen" },
   "brand-ubiquiti-2": { ...wide, alt: "Garage corner of a Florida home at dusk with a bullet camera and a dome camera mounted under the soffit above the driveway" },
