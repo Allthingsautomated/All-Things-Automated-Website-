@@ -1,19 +1,18 @@
 import { credentialLabel } from "./credentials";
+import { Picture, hasImage, imageUrl } from "./images";
 import { type BrandPage, brandOrder, brandPages } from "./partners";
 import { Arrow, AssessmentBand, JsonLd, PageHero, PageShell, PhoneLink, breadcrumbData, pageMeta } from "./site";
 import { bookPath, mainPhone, siteUrl } from "./site-config";
 
 export function brandMeta(brand: BrandPage) {
-  return pageMeta({
-    path: `/partners/${brand.id}`,
-    title: [brand.name, credentialLabel(brand.id), "All Things Automated"].filter((part, i, parts) => parts.indexOf(part) === i).join(" | "),
-    description: brand.metaDescription,
-  });
+  return pageMeta({ path: `/partners/${brand.id}`, title: brand.metaTitle, description: brand.metaDescription });
 }
 
-// A page for one brand in the partner rail. The showcase section appears once the brand has real projects.
+// A page for one brand or system. Same layout as the systems pages (/services/*): hero, statement, four columns,
+// second image, "strong fit" band, optional callout. The projects section appears once the brand has real projects.
 export function BrandPageView({ brand }: { brand: BrandPage }) {
   const others = brandOrder.filter(id => id !== brand.id).map(id => brandPages[id]);
+  const credential = credentialLabel(brand.credentialId ?? brand.id);
   return (
     <PageShell>
       <JsonLd data={{
@@ -22,17 +21,18 @@ export function BrandPageView({ brand }: { brand: BrandPage }) {
         name: `${brand.name} — All Things Automated`,
         description: brand.metaDescription,
         url: `${siteUrl}/partners/${brand.id}`,
-        about: { "@type": "Brand", name: brand.name },
+        about: { "@type": "Thing", name: brand.name },
         provider: { "@id": `${siteUrl}/#business` },
+        ...(imageUrl(brand.image) && { primaryImageOfPage: { "@type": "ImageObject", url: `${siteUrl}${imageUrl(brand.image)}` } }),
       }} />
       <JsonLd data={breadcrumbData([["Systems", "/services"], [brand.name, `/partners/${brand.id}`]])} />
-      <PageHero eyebrow={credentialLabel(brand.id)} title={brand.title} italic={brand.italic} intro={brand.intro}>
+      <PageHero slot={brand.image} eyebrow={brand.eyebrow} title={brand.title} italic={brand.italic} intro={brand.intro} cred={credential || undefined}>
         <a className="button" href={bookPath}>Discuss your project <Arrow /></a>
         <PhoneLink className="lightLink under" phone={mainPhone} prefix="Call " />
       </PageHero>
       <section className="serviceIntro shell">
-        <p className="eyebrow">What we install</p>
-        <h2>{brand.name}, designed into the home and set up to just work.</h2>
+        <p className="eyebrow">Designed as a complete system</p>
+        <h2>{brand.statement}</h2>
       </section>
       <section className="detailGrid shell">
         {brand.offer.map((item, index) => (
@@ -42,6 +42,18 @@ export function BrandPageView({ brand }: { brand: BrandPage }) {
             <p>{item.copy}</p>
           </article>
         ))}
+      </section>
+      {hasImage(brand.secondImage) && (
+        <section className="inlineImage shell">
+          <Picture slot={brand.secondImage} sizes="(max-width: 900px) 100vw, 1200px" />
+        </section>
+      )}
+      <section className="ideal shell">
+        <div>
+          <p className="eyebrow light">A strong fit for</p>
+          <h2>{brand.idealHeading ?? "Built around the property, not a box of devices."}</h2>
+        </div>
+        <ul>{brand.ideal.map(item => <li key={item}>{item}</li>)}</ul>
       </section>
       {brand.projects.length > 0 && (
         <section className="brandProjects shell">
@@ -58,12 +70,24 @@ export function BrandPageView({ brand }: { brand: BrandPage }) {
           </div>
         </section>
       )}
+      {brand.callout && (
+        <section className="callout shell">
+          <p className="eyebrow">{brand.callout.eyebrow}</p>
+          <div>
+            <h2>{brand.callout.heading}</h2>
+            <div>
+              <p>{brand.callout.copy}</p>
+              <a className="under" href={brand.callout.href}>{brand.callout.link} <Arrow /></a>
+            </div>
+          </div>
+        </section>
+      )}
       <section className="moreServices shell">
         <p className="eyebrow">Related services</p>
         <ul>{brand.related.map(link => <li key={link.href}><a href={link.href}>{link.label} <Arrow /></a></li>)}</ul>
       </section>
       <section className="moreServices shell">
-        <p className="eyebrow">Other brands we install</p>
+        <p className="eyebrow">More systems we install</p>
         <ul>{others.map(other => <li key={other.id}><a href={`/partners/${other.id}`}>{other.name} <Arrow /></a></li>)}</ul>
       </section>
       <AssessmentBand />

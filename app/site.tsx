@@ -3,6 +3,7 @@ import { type Credential, credentialLine, footerCredentials, founded, insured, p
 import { Picture, type SlotName, hasImage, imageUrl } from "./images";
 import { locationOrder, locations } from "./locations";
 import { MobileMenu } from "./mobile-menu";
+import { brandPages } from "./partners";
 import {
   bookPath,
   email,
@@ -116,7 +117,7 @@ export function SiteFooter() {
       </div>
       <div>
         <span>Areas</span>
-        {locationOrder.map(slug => <a key={slug} href={`/${slug}`}>{locations[slug].city}</a>)}
+        {locationOrder.map(slug => <a key={slug} href={`/service-area#${slug}`}>{locations[slug].city}</a>)}
       </div>
       <div>
         <span>Contact</span>
@@ -295,8 +296,19 @@ export function serviceMeta(service: Service) {
   return pageMeta({ path: service.path, title: service.metaTitle, description: service.metaDescription });
 }
 
+// Brand pages (/partners/<id>) linked from each systems page.
+const serviceBrands: Record<string, string[]> = {
+  "/services/lighting": ["lutron"],
+  "/services/automation": ["lutron", "savant", "sonos"],
+  "/services/audio-video": ["sonos", "jbl", "home-cinema"],
+  "/services/security": ["ubiquiti", "ring"],
+  "/services/networking": ["ubiquiti"],
+  "/services/climate": ["lutron"],
+};
+
 export function ServicePage({ service }: { service: Service }) {
   const phone = service.phone ?? mainPhone;
+  const brands = (serviceBrands[service.path] ?? []).map(id => brandPages[id]);
   return (
     <PageShell>
       <JsonLd data={{
@@ -351,6 +363,12 @@ export function ServicePage({ service }: { service: Service }) {
         </section>
       )}
       {service.faqs && <FaqSection faqs={service.faqs} />}
+      {brands.length > 0 && (
+        <section className="moreServices shell">
+          <p className="eyebrow">Brands we install</p>
+          <ul>{brands.map(brand => <li key={brand.id}><a href={`/partners/${brand.id}`}>{brand.name} <Arrow /></a></li>)}</ul>
+        </section>
+      )}
       <AssessmentBand />
     </PageShell>
   );
@@ -361,6 +379,8 @@ export type Article = {
   category: string;
   title: string;
   dek: string;
+  // Search-result description (about 120-160 characters). Falls back to the dek.
+  metaDescription?: string;
   date: string;
   datePublished: string;
   image: SlotName;
@@ -383,7 +403,7 @@ export function articleMeta(article: Article) {
   const base = article.title.replace(/\.$/, "");
   // Search results cut titles around 60 characters, so the brand suffix shortens or drops on long headlines.
   const title = [`${base} | All Things Automated`, `${base} | ATA`].find(t => t.length <= 60) ?? base;
-  return pageMeta({ path: `/blog/${article.slug}`, title, description: article.dek, type: "article" });
+  return pageMeta({ path: `/blog/${article.slug}`, title, description: article.metaDescription ?? article.dek, type: "article" });
 }
 
 export function ArticlePage({ article }: { article: Article }) {

@@ -74,7 +74,7 @@ export default function Home() {
         </div>
       </section>
 
-      <PartnerRail id="partners-h" heading="Authorized dealer & pro programs" items={partnerRail} />
+      <PartnerRail id="partners-h" heading="Brands we design & install" items={partnerRail} />
 
       <section className="intro shell" id="systems">
         <p className="eyebrow">Connected living, professionally designed</p>

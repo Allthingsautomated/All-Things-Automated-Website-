@@ -41,11 +41,11 @@ export const services: Record<string, Service> = {
   automation: {
     path: "/services/automation",
     metaTitle: "Whole-Home Control & Automation | Sarasota",
-    metaDescription: "One simple way to run lighting, shades, climate, audio and security—built on Lutron RadioRA 3 with Savant, Sonos and Google Nest, for Gulf Coast homes.",
+    metaDescription: "One simple way to run lighting, shades, climate, audio and security—built on Lutron RadioRA 3 with Savant and Sonos, for Gulf Coast homes.",
     eyebrow: "Whole-home control",
     title: "One home.",
     italic: "One experience.",
-    intro: "Lighting, shades, climate, entertainment, and security brought together—built on Lutron RadioRA 3, with Savant, Sonos, UniFi and Google Nest integrated, and an interface the whole household can understand.",
+    intro: "Lighting, shades, climate, entertainment, and security brought together—built on Lutron RadioRA 3, with Savant, Sonos and UniFi integrated, and an interface the whole household can understand.",
     image: "svc-automation-hero",
     secondImage: "home-card-whole-home",
     statement: "Automation should remove friction from daily life—not introduce another complicated app.",
