@@ -1,25 +1,34 @@
 import { credentialLine } from "../credentials";
 import { Picture } from "../images";
 import { Arrow, PageHero, PageShell, PhoneLink, pageMeta } from "../site";
-import { LeadForm } from "../lead-form";
-import { email, lutronPhone, turnstileSiteKey } from "../site-config";
+import { bookPath, email, mainPhone, turnstileSiteKey } from "../site-config";
+import { PartnerForm } from "./partner-form";
 
 // Campaign landing page for builder, designer and architect outreach. Not linked from the main navigation
 // and kept out of search results so it does not compete with /for-builders; outreach emails and ads point here.
+// /for-builders stays the Lutron RadioRA 3 offer (and the only place the Lutron line appears); this page is the broader
+// design-partner program, so it uses the main business line.
 export const metadata = {
   ...pageMeta({
     path: "/design-partners",
-    title: "Designed Before It's Built: Smart Homes for Builders & Designers | ATA",
-    description: "Lighting, shades, audio, cameras and networking planned as one design with your team before the walls close. Lutron, Savant, Sonos and UniFi, chosen for the home.",
+    title: "Designed Before It's Built: Technology Integration for Builders | ATA",
+    description: "A technology integration partner for custom homes and major renovations. Lighting control, shades, audio, networking and security coordinated with your team from the drawings through homeowner handoff.",
   }),
   robots: { index: false, follow: true },
 };
 
-const moments = [
-  { title: "Arrive", copy: "The entry lights rise to a warm level, the shades settle, and the house is ready before anyone reaches for a switch." },
-  { title: "Gather", copy: "One scene sets the kitchen, the great room and the lanai together, so the room matches the evening instead of the other way around." },
-  { title: "Wind down", copy: "Lights fade room by room, doors and cameras are checked, and the whole house is quiet without a lap of the downstairs." },
-  { title: "Away", copy: "The house stays lived-in and watched, and the person who owns it can see and adjust it from wherever they are." },
+const included = [
+  "Initial review of available project plans",
+  "Preliminary lighting-control recommendations",
+  "Identification of integration and prewire requirements",
+  "A proposed installation scope based on the available information",
+];
+
+const benefits = [
+  { title: "Fewer surprises during construction", copy: "Identify technology requirements before rough-in and drywall." },
+  { title: "Preserve the design intent", copy: "Coordinate keypad finishes, shade fabrics, speaker locations and visible technology." },
+  { title: "Coordinate with your trades", copy: "Plan infrastructure, installation milestones and commissioning around the construction schedule." },
+  { title: "Deliver a better finished home", copy: "Provide integrated systems, homeowner training and ongoing support after handoff." },
 ];
 
 const systems = [
@@ -36,35 +45,51 @@ const stages = [
   { number: "04", title: "After handoff", copy: "The household is shown how the house works, and there is a real person to call when something needs a visit." },
 ];
 
+const fits = [
+  { title: "Custom home construction", copy: "Including integrated lighting, network infrastructure and whole-home automation." },
+  { title: "Major residential renovations", copy: "Where several rooms or systems are being upgraded together." },
+  { title: "Ongoing trade partnerships", copy: "Builders and design firms seeking a dependable integration partner across multiple projects." },
+];
+
 export default function DesignPartners() {
   const subject = encodeURIComponent("Plans for a project");
   return (
     <PageShell>
       <PageHero
         slot="builders-hero"
-        eyebrow="For builders, designers & architects"
+        eyebrow="For custom builders, designers & architects"
         title="Designed before"
         italic="it's built."
-        intro="Lighting, shades, audio, cameras and the network, planned as one design with your team while the walls are still open. Lutron, Savant, Sonos, UniFi. Whatever is right for the home."
+        intro="A technology integration partner for custom homes and major renovations. We coordinate lighting control, motorized shades, audio, networking and security with your team from the drawings through homeowner handoff."
         cred={credentialLine("/design-partners")}
       >
-        <a className="button" href="#invite">Start a conversation <Arrow /></a>
-        <PhoneLink className="lightLink under" phone={lutronPhone} prefix="Call " />
+        <a className="button" href="#invite">Submit your project <Arrow /></a>
+        <span className="heroNote">Serving Florida&apos;s Gulf Coast</span>
       </PageHero>
 
-      <section className="statement campaignStatement" aria-labelledby="campaign-statement">
-        <p className="eyebrow light">A different starting point</p>
-        <h2 id="campaign-statement">The technology belongs in the drawings, <em>not on the punch list.</em></h2>
-        <p>When the lighting, the network and the audio are designed with the house, they disappear into it. Your client sees the room. The rest is quietly working.</p>
+      <section className="ideal shell campaignOffer" id="program" aria-labelledby="offer-h">
+        <div>
+          <p className="eyebrow light">Our design partner program</p>
+          <h2 id="offer-h">Let&apos;s look at the plans before construction begins.</h2>
+          <p>We offer qualified trade partners a complimentary preliminary lighting-control design and proposal for active construction and renovation projects.</p>
+          <p>Share your plans, project scope and anticipated construction schedule. We&apos;ll identify the right systems for the home and determine how ATA can support the project through installation and commissioning.</p>
+        </div>
+        <div>
+          <h3>What&apos;s included</h3>
+          <ul>
+            {included.map(item => <li key={item}>{item}</li>)}
+          </ul>
+          <p className="offerNote">Detailed construction drawings, revisions, on-site assessments and engineering coordination are arranged separately as the project progresses.</p>
+        </div>
       </section>
 
-      <section className="campaignMoments shell" aria-labelledby="moments-h">
+      <section className="campaignMoments campaignBenefits shell" aria-labelledby="benefits-h">
         <div className="campaignHead">
-          <p className="eyebrow">What the home does</p>
-          <h2 id="moments-h">Four moments in a day, <em>designed on purpose.</em></h2>
+          <p className="eyebrow">Why bring us in early</p>
+          <h2 id="benefits-h">The technology belongs in the drawings, <em>not on the punch list.</em></h2>
         </div>
         <div className="detailGrid campaignGrid">
-          {moments.map((item, index) => (
+          {benefits.map((item, index) => (
             <article key={item.title}><span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span><h3>{item.title}</h3><p>{item.copy}</p></article>
           ))}
         </div>
@@ -74,6 +99,7 @@ export default function DesignPartners() {
         <div><Picture slot="brand-lutron" sizes="(max-width: 900px) 100vw, 34vw" /></div>
         <div><Picture slot="home-hero-blue-hour" sizes="(max-width: 900px) 100vw, 34vw" /></div>
         <div><Picture slot="brand-savant" sizes="(max-width: 900px) 100vw, 34vw" /></div>
+        <p className="campaignCaption">Illustrative interiors, not ATA project photos</p>
       </section>
 
       <section className="ideal shell campaignSystems" aria-labelledby="systems-h">
@@ -100,13 +126,29 @@ export default function DesignPartners() {
         </div>
       </section>
 
+      <section className="campaignFit shell" aria-labelledby="fit-h">
+        <div className="campaignHead">
+          <p className="eyebrow">Project fit</p>
+          <h2 id="fit-h">Built for projects that require <em>more than a single system.</em></h2>
+        </div>
+        <ul className="fitList">
+          {fits.map(item => (
+            <li key={item.title}><strong>{item.title}</strong><span>{item.copy}</span></li>
+          ))}
+        </ul>
+        <div className="fitNote">
+          <p>Our complimentary design opportunity is intended for trade-led projects considering ATA as their installation partner.</p>
+          <p>Homeowners planning an independent project can <a className="inline" href={bookPath}>book a professional on-site assessment</a>.</p>
+        </div>
+      </section>
+
       <section className="formSection shell" id="invite">
         <div className="formIntro">
-          <p className="eyebrow">See what we would do with your plans</p>
-          <h2>Send a set of plans, or just start a conversation.</h2>
-          <p>Share a project that is drawn or in progress and tell us what the client cares about. We will come back with a lighting-control design and quote, free for the trade, and a straight answer on which systems suit the house.</p>
+          <p className="eyebrow">Design partner program</p>
+          <h2>Submit a project for review.</h2>
+          <p>Share a few details about your project so we can determine the best next step. Plans are welcome with your first submission. Before we begin a preliminary design, we will need enough of the drawings to work from.</p>
         </div>
-        <LeadForm kind="trade" turnstileSiteKey={turnstileSiteKey} email={email} phone={lutronPhone} />
+        <PartnerForm turnstileSiteKey={turnstileSiteKey} email={email} phone={mainPhone} />
       </section>
 
       <section className="callout shell">
@@ -116,7 +158,7 @@ export default function DesignPartners() {
           <div>
             <p>Large plan sets and several files are easier by email.</p>
             <a className="under" href={`mailto:${email}?subject=${subject}`}>{email} <Arrow /></a>
-            <PhoneLink className="under" phone={lutronPhone} />
+            <PhoneLink className="under" phone={mainPhone} />
           </div>
         </div>
       </section>

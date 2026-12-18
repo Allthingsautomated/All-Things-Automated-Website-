@@ -1,4 +1,4 @@
-// POST /api/lead — the /contact and /for-builders forms.
+// POST /api/lead — the /contact, /for-builders and /design-partners forms.
 // Validates, drops honeypot submissions silently, checks Turnstile, stores an optional plan PDF in R2,
 // and emails the lead to the business inbox through Cloudflare Email Routing (send_email binding).
 //
@@ -11,6 +11,10 @@
 //   PLANS             optional R2 bucket binding for builder plan uploads
 //   CRM_DB            optional D1 binding; every lead is also saved to the CRM inbox
 
+import {
+  partnerAcknowledged, partnerConsidering, partnerHomeSizes, partnerInvestment, partnerProjectTypes,
+  partnerRoles, partnerStages, partnerSystems,
+} from "../app/design-partners/partner-options";
 import { saveWebsiteLead } from "./crm/api";
 import type { D1Like } from "./crm/db";
 
@@ -25,9 +29,11 @@ export interface LeadEnv {
 
 const MAX_PLAN_BYTES = 25 * 1024 * 1024;
 
-type Field = { name: string; label: string; required?: boolean; max?: number };
+// options: only these answers are accepted (anything else counts as blank). multi: several answers allowed (checkboxes).
+// line: collapse to a single line (values that come from a URL).
+type Field = { name: string; label: string; required?: boolean; max?: number; options?: string[]; multi?: boolean; line?: boolean };
 
-const forms: Record<string, { subject: string; fields: Field[] }> = {
+const forms: Record<string, { subject: string; fields: Field[]; summary?: (values: Record<string, string>) => string }> = {
   contact: {
     subject: "Website lead",
     fields: [
@@ -51,6 +57,34 @@ const forms: Record<string, { subject: string; fields: Field[] }> = {
       { name: "project", label: "Project address or community", required: true, max: 200 },
       { name: "roughIn", label: "Rough-in date", max: 40 },
       { name: "notes", label: "Notes", max: 4000 },
+    ],
+  },
+  // /design-partners: builders, designers and architects. Kept apart from "trade" so the CRM can tell a RadioRA 3 quote
+  // request from a whole-home design partner project.
+  "design-partner": {
+    subject: "Design partner project",
+    summary: values => [values.projectType, values.stage, values.systems, values.considering].filter(Boolean).join(" · "),
+    fields: [
+      { name: "company", label: "Company", required: true, max: 160 },
+      { name: "role", label: "Professional role", required: true, options: partnerRoles },
+      { name: "name", label: "Contact name", required: true, max: 120 },
+      { name: "email", label: "Business email", required: true, max: 200 },
+      { name: "phone", label: "Phone", required: true, max: 40 },
+      { name: "companySite", label: "Company website / portfolio", max: 200, line: true },
+      { name: "project", label: "Project city or community", required: true, max: 200 },
+      { name: "projectType", label: "Project type", required: true, options: partnerProjectTypes },
+      { name: "homeSize", label: "Approximate home size", options: partnerHomeSizes },
+      { name: "stage", label: "Current project stage", required: true, options: partnerStages },
+      { name: "roughIn", label: "Anticipated rough-in", required: true, max: 40 },
+      { name: "systems", label: "Systems under consideration", required: true, multi: true, options: partnerSystems },
+      { name: "investment", label: "System investment status", required: true, options: partnerInvestment },
+      { name: "considering", label: "Considering ATA for installation", required: true, options: partnerConsidering },
+      { name: "notes", label: "Project priorities and requirements", max: 4000 },
+      { name: "acknowledged", label: "Understands complimentary design is subject to project qualification", required: true, options: [partnerAcknowledged] },
+      { name: "utmSource", label: "Campaign source", max: 80, line: true },
+      { name: "utmMedium", label: "Campaign medium", max: 80, line: true },
+      { name: "utmCampaign", label: "Campaign name", max: 80, line: true },
+      { name: "utmContent", label: "Campaign content", max: 80, line: true },
     ],
   },
 };
@@ -105,7 +139,15 @@ export async function handleLead(request: Request, env: LeadEnv = {}): Promise<R
   const values: Record<string, string> = {};
   const missing: string[] = [];
   for (const field of form.fields) {
-    const value = String(data.get(field.name) ?? "").trim().slice(0, field.max ?? 500);
+    let value: string;
+    if (field.multi) {
+      const picked = data.getAll(field.name).map(item => String(item).trim());
+      value = (field.options ? field.options.filter(option => picked.includes(option)) : picked).join(", ").slice(0, field.max ?? 500);
+    } else {
+      value = String(data.get(field.name) ?? "").trim().slice(0, field.max ?? 500);
+      if (field.options && !field.options.includes(value)) value = "";
+    }
+    if (field.line) value = oneLine(value);
     if (field.required && !value) missing.push(field.name);
     values[field.name] = value;
   }
@@ -138,7 +180,7 @@ export async function handleLead(request: Request, env: LeadEnv = {}): Promise<R
   }
 
   // Save to the CRM first; the lead counts as received if either the CRM or the email has it.
-  const saved = await saveWebsiteLead(env.CRM_DB, String(data.get("form")), values, planNote);
+  const saved = await saveWebsiteLead(env.CRM_DB, String(data.get("form")), values, [form.summary?.(values), planNote].filter(Boolean).join(" · "));
   if (!env.SEND_EMAIL || !env.LEAD_FROM) return saved ? json({ ok: true, planStored }) : json({ error: "not_configured" }, 503);
 
   const to = env.LEAD_TO || "inquiry@allthingsautomated.org";
