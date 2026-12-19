@@ -118,14 +118,14 @@ async function route(request: Request, db: D1Like, path: string[], today: string
       const details = safeJson(lead.details);
       const customerId = lead.customer_id ?? (await findOrCreateCustomer(db, {
         name: lead.name, phone: lead.phone, email: lead.email, city: lead.city, company: details.company,
-        type: lead.source === "trade" ? "commercial" : "residential",
-        source: lead.source === "beside" ? "Phone (Beside)" : lead.source === "trade" ? "Website trade form" : "Website",
+        type: lead.source === "trade" || lead.source === "design-partner" ? "commercial" : "residential",
+        source: lead.source === "beside" ? "Phone (Beside)" : lead.source === "design-partner" ? "Website design-partner form" : lead.source === "trade" ? "Website trade form" : "Website",
       }));
       const title = str(body.title, 200) || details.planning || details.project || `${lead.name || "New"} project`;
       const job = await run(
         db,
         "INSERT INTO jobs (customer_id, title, stage, value, description, trade, next_action, next_action_date, created_at, updated_at) VALUES (?, ?, 'lead', 0, ?, ?, 'Call back', ?, ?, ?)",
-        customerId, title, lead.summary || null, details.planning || null, today, now(), now(),
+        customerId, title, lead.summary || null, details.planning || details.systems || null, today, now(), now(),
       );
       const jobId = Number(job.meta?.last_row_id);
       await run(db, "UPDATE leads SET status = 'converted', customer_id = ? WHERE id = ?", customerId, leadId);

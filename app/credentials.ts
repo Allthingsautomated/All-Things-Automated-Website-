@@ -63,6 +63,7 @@ const pageCredentials: Record<string, string[]> = {
   "/services/landscape-lighting": ["lutron"],
   "/lutron-help-line": ["lutron"],
   "/for-builders": ["lutron", "savant", "sonos"],
+  "/design-partners": ["lutron", "savant", "sonos"],
 };
 
 export function credentialLine(path: string) {
