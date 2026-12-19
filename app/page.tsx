@@ -2,6 +2,7 @@ import { Picture, type SlotName } from "./images";
 import { partnerRail } from "./credentials";
 import { Arrow, AssessmentBand, GoogleReviews, PageShell, PartnerRail, pageMeta } from "./site";
 import { bookPath } from "./site-config";
+import { HomeBlueprint } from "./home-blueprint";
 
 export const metadata = pageMeta({
   path: "/",
@@ -105,6 +106,8 @@ export default function Home() {
           {moreServices.map(item => <li key={item.href}><a href={item.href}>{item.label} <Arrow /></a></li>)}
         </ul>
       </section>
+
+      <HomeBlueprint />
 
       <GoogleReviews />
 
